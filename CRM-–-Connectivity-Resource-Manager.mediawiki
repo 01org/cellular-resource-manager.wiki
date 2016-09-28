@@ -55,17 +55,20 @@
 
 == {{anchor|Toc381952553}} {{anchor|Toc446602973}} Problem statement ==
 
-User space modem clients shall be able to:* start the modem if needed,
+User space modem clients shall be able to:
+* start the modem if needed,
 * be aware of modem state at any time,
 * ask for a modem recovery when an issue occurs.
 
+For debug purpose, modem users shall also be notified of modem crashes with the reason provided.
 
-
-For debug purpose, modem users shall also be notified of modem crashes with the reason provided.== {{anchor|Toc381952554}} {{anchor|Toc446602974}} Solution ==
+== {{anchor|Toc381952554}} {{anchor|Toc446602974}} Solution ==
 
 CRM is a middleware application handling the modem and their users.
 
-All modem users shall register to CRM and acquire the resource when needed. Modem clients must not open a communication channel with the modem until the modem is declared up.= {{anchor|Toc446602975}} Architecture overview =
+All modem users shall register to CRM and acquire the resource when needed. Modem clients must not open a communication channel with the modem until the modem is declared up.
+
+= {{anchor|Toc446602975}} Architecture overview =
 
 CRM goals are to supervise the modem and modem clients. UMM is used in different products, variants using different modems (discrete or not). That’s why CRM is split in several modules. Most of them are generic. Specific modules are here to handle platform/modem/hardware/logic specificities. Modules are dynamic libraries loaded at runtime according to scalability parameters.
 
@@ -98,7 +101,9 @@ It handles the high level logic of the modem, in other words it decides when:* m
 
 
 
-A FSM is used to implement this module logic.== {{anchor|Toc446602979}} Client abstraction ==
+A FSM is used to implement this module logic.
+
+== {{anchor|Toc446602979}} Client abstraction ==
 
 Client abstraction is a client request aggregator. It handles client requests such as registrations, resource acquisition, acknowledge mechanism and notifies clients of modem state and/or debug notifications.
 
@@ -106,7 +111,9 @@ Client abstraction receives events from all CRM clients and from the control mod
 
 A new request to the control module cannot be sent until previous one has not been finished. This involves that Client abstraction has to save all client requests. Thanks to this mechanism, a filter is put in place avoiding to send useless requests to the control module.
 
-Client abstraction as its own logic defined with a FSM.== {{anchor|Toc446602980}} HAL ==
+Client abstraction as its own logic defined with a FSM.
+
+== {{anchor|Toc446602980}} HAL ==
 
 Hardware Abstraction Layer abstracts the IPC and physical control of the modem. It also configures the MUX for platforms using such technology.
 
@@ -114,7 +121,9 @@ For each IPC, a dedicated HAL design and implementation is used. All compliant w
 
 [[Image:|top]] 
 
-<div style="text-align:center;">{{anchor|Toc446603023}} '''Figure 3: HAL - design overview'''</div>== {{anchor|Toc446602981}} Firmware and customization elector ==
+<div style="text-align:center;">{{anchor|Toc446603023}} '''Figure 3: HAL - design overview'''</div>
+
+== {{anchor|Toc446602981}} Firmware and customization elector ==
 
 Firmware and customization elector is responsible to select the right modem firmware and provide a list of customization files (TLV files) if a modem update is on-going.
 
@@ -130,7 +139,9 @@ Figure 5 describes the workflow between the control, the firmware elector plugin
 
 [[Image:|top]]
 
-<div style="text-align:center;">{{anchor|Ref445381557}} {{anchor|Toc446603025}} '''Figure 5: Firmware elector - Workflow'''</div>=== {{anchor|Toc446602982}} Modem firmware customization ===
+<div style="text-align:center;">{{anchor|Ref445381557}} {{anchor|Toc446603025}} '''Figure 5: Firmware elector - Workflow'''</div>
+
+=== {{anchor|Toc446602982}} Modem firmware customization ===
 
 Miu-app is the tool to be used to upgrade the modem firmware or to apply new TLV files. To install a new firmware or TLV files, miu-app:# Creates a folder in /system/vendor/firmware/telephony/miu
 # Moves the file(s) into that folder
@@ -143,23 +154,35 @@ Miu-app is the tool to be used to upgrade the modem firmware or to apply new TLV
 
 Modem NVM is the module used to synchronize NVM data for flashless modems.
 
-For premium platforms, NVM synchronization is performed by NVM server, controlled by MMB. NVM server and MMB are a single process connected to CRM via a dedicated socket.== {{anchor|Toc446602984}} Customization ==
+For premium platforms, NVM synchronization is performed by NVM server, controlled by MMB. NVM server and MMB are a single process connected to CRM via a dedicated socket.
+
+== {{anchor|Toc446602984}} Customization ==
 
 Customization module configures the modem on the fly. This feature is called Streamline. It applies specific commands stored in files with TLV extension. Those files are signed for security reasons.
 
-For premium platforms, TLV application is done with the MUP.== {{anchor|Toc446602985}} Modem firmware upload ==
+For premium platforms, TLV application is done with the MUP.
 
-Modem firmware upload responsibilities are multiple. For flashless modems, it prepares the firmware by injecting NVM files within in the firmware. For all modems, it uploads the firmware.== {{anchor|Toc446602986}} Core dump ==
+== {{anchor|Toc446602985}} Modem firmware upload ==
 
-Modem core dumps are read, stored in the filesystem and archived by this module. The plugin implements the relevant protocol.== {{anchor|Toc446602987}} Escalation ==
+Modem firmware upload responsibilities are multiple. For flashless modems, it prepares the firmware by injecting NVM files within in the firmware. For all modems, it uploads the firmware.
 
-This modules defines the recovery strategy. It indicates to the control module if the modem reset or platform reboot is allowed.= {{anchor|Toc446602988}} Implementation details =
+== {{anchor|Toc446602986}} Core dump ==
+
+Modem core dumps are read, stored in the filesystem and archived by this module. The plugin implements the relevant protocol.
+
+== {{anchor|Toc446602987}} Escalation ==
+
+This modules defines the recovery strategy. It indicates to the control module if the modem reset or platform reboot is allowed.
+
+= {{anchor|Toc446602988}} Implementation details =
 
 == {{anchor|Toc446602989}} Messages between modules ==
 
 Short operations are performed by synchronous functions while long operations are handled by asynchronous functions. To simplify the code and to avoid concurrency, by convention, a module cannot call an asynchronous operation until the previous asynchronous request is not ended.
 
-Results of asynchronous operations are provided by callbacks.== {{anchor|Toc446602990}} Communication between modules ==
+Results of asynchronous operations are provided by callbacks.
+
+== {{anchor|Toc446602990}} Communication between modules ==
 
 Figure 6 describes the mechanism used to establish the communication between the modules. 
 
@@ -169,7 +192,9 @@ Three modules are depicted here: Control, HAL and Client abstraction. Control is
 
 [[Image:|top]]
 
-<div style="text-align:center;">{{anchor|Ref427075408}} {{anchor|Toc446603026}} '''Figure 6: Communication between modules'''</div>== {{anchor|Toc446602991}} Threading model ==
+<div style="text-align:center;">{{anchor|Ref427075408}} {{anchor|Toc446603026}} '''Figure 6: Communication between modules'''</div>
+
+== {{anchor|Toc446602991}} Threading model ==
 
 A thread framework is used to communalize:* Thread creation, synchronization, destruction, clean up,
 * Message handling between threads or process. Sockets are used for that purpose. Marshalling is not needed as messages are very simple.
