@@ -17,7 +17,7 @@ needed. Modem clients must not open a communication channel with the
 modem until the modem is declared up.
 
 # Architecture overview
-CRM goals are to supervise the modem and modem clients. UMM is used in
+CRM goals are to supervise the modem and modem clients. CRM is used in
 different products, variants using different modems (discrete or not).
 That’s why CRM is split in several modules. Most of them are generic.
 Specific modules are here to handle platform/modem/hardware/logic
