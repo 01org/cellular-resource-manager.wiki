@@ -1,9 +1,3 @@
-'''CRM – Connectivity Resource Manager'''
-
-
-'''Low Level Design Document'''
-
-
 = {{anchor|Toc446602967}} {{anchor|Toc446602969}} Glossary =
 
 
