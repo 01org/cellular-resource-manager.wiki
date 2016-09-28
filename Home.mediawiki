@@ -1,5 +1,3 @@
-
-
 '''CRM – Connectivity Resource Manager'''
 
 
