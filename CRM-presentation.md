@@ -299,8 +299,7 @@ Figure 17: MSC - core dump
 </p>
 
 ### Core dump during modem shutdown
-![MSC - core dump during shutdown](https://github.com/01org/cellular-resource-manager/blob/master/docs/img
-/core%20dump%20during%20shutdown.png)
+![](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/core%20dump%20during%20shutdown.png)
 <p align="center">
 Figure 18: MSC - core dump during shutdown
 </p>
