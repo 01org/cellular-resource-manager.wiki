@@ -354,6 +354,7 @@ A vmodem node is used to flash the modem.
 MVPIPE nodes are used to push modem customization commands (streamline)
 and to ping the modem.
 
+![HAL Sofia](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/HAL%20SOFIA.png)
 
 # Glossary
 | Acronym           | Description                                            |
