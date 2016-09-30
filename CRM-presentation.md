@@ -29,6 +29,9 @@ represents all the modules of CRM and their high level API. It also
 indicates which component is designed with a FSM.
 
 ![Figure 1: Design overview](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/architecture%20overview.png)
+<p align="center">
+Figure 1: Design overview
+</p>
 
 # Modules description
 ## Client interface
@@ -41,6 +44,9 @@ shared marshaller is used to package the messages.
 
 No complex logic is present in this component.
 ![Client library - design overview](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/Client%20library%20-%20design%20overview.png)
+<p align="center">
+Figure 2: Client library - design overview
+</p>
 
 ## Control
 Control is the decision maker of CRM. It handles all events received
@@ -82,6 +88,9 @@ For each IPC, a dedicated HAL design and implementation is used. All
 compliant with the same API. A specific FSM is then defined and used.
 
 ![HAL - design overview](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/HAL%20-%20design%20overview.png)
+<p align="center">
+Figure 3: HAL - design overview
+</p>
 
 ## Firmware and customization elector
 Firmware and customization elector is responsible to select the right
@@ -99,8 +108,14 @@ Figure 5 describes the workflow between the control, the firmware
 elector plugin and the Android properties.
 
 ![Firmware elector - Hash computation](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/Firmware%20elector%20-%20Hash%20computation.png)
+<p align="center">
+Figure 4: Firmware elector - Hash computation
+</p>
 
 ![Firmware elector - Workflow](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/Firmware%20elector%20-%20Workflow.png)
+<p align="center">
+Figure 5: Firmware elector - Workflow
+</p>
 
 ##  Modem firmware customization
 Miu-app is the tool to be used to upgrade the modem firmware or to apply
@@ -162,6 +177,9 @@ callbacks used by the two other modules to notify events. Callbacks post
 messages. Control is notified of those events and read them.
 
 ![Communication between modules](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/Communication%20between%20modules.png)
+<p align="center">
+Figure 6: Communication between modules
+</p>
 
 ## Threading model
 A thread framework is used to communalize:
@@ -181,6 +199,9 @@ Some threads are persistent and others are started on the fly when
 needed.
 
 ![Threads and process](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/Threads%20and%20process.png)
+<p align="center">
+Figure 7: Threads and process
+</p>
 
 ###  Thread communication
 Figure 8 represents how an asynchronous function starts the thread to
@@ -188,6 +209,9 @@ handle this long operation and how the result of this operation is
 transmit.
 
 ![Communication between threads and process](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/Communication%20between%20threads%20and%20process.png)
+<p align="center">
+Figure 8: Communication between threads and process
+</p>
 
 # Finite-state Machines description
 Several FSMs are used in CRM. Each of them controls a specific CRM
@@ -207,16 +231,34 @@ In this chapter, each FSM is described with two schematic:
 ## Client abstraction
 
 ![FSM - client abstraction](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/FSM%20-%20client%20abstraction.png)
+<p align="center">
+Figure 9: FSM - client abstraction
+</p>
 
 ## Control
 
 ![FSM - Control](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/FSM%20-%20control.png)
+<p align="center">
+Figure 10: FSM - Control
+</p>
 
 ##Hardware Abstraction Layer (HAL)
 ###  USB like
 ![FSM - USB HAL](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/FSM%20-%20USB%20HAL.png)
+<p align="center">
+Figure 11: FSM - USB HAL
+</p>
+
 ![FSM - SOFIA HAL](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/FSM%20-%20SOFIA%20HAL.png)
+<p align="center">
+Figure 12: FSM - SOFIA HAL
+</p>
+
 ![FSM - HAL PCIe](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/FSM%20-%20HAL%20PCIe.png)
+<p align="center">
+Figure 13: FSM - HAL PCIe
+</p>
+
 # MSCs
 This chapter describes the interaction between all CRM modules regarding
 several use cases. This list of UC is not exhaustive, but it covers the
@@ -234,27 +276,64 @@ type.
 
 ## Boot with streamline configuration
 ![MSC - Boot with streamline configuration](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/MSC%20-%20Boot%20with%20streamline%20configuration.png)
+<p align="center">
+Figure 14: MSC - Boot with streamline configuration
+</p>
+
 ## AP reset
 ![MSC - AP reset](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/MSC%20-%20AP%20reset.png)
+<p align="center">
+Figure 15: MSC - AP reset
+</p>
+
 ## BP reset
 ![MSC - BP reset](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/MSC%20-%20BP%20reset.png)
+<p align="center">
+Figure 16: MSC - BP reset
+</p>
+
 ## Core dump
 ![MSC - core dump](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/MSC%20-%20core%20dump.png)
+<p align="center">
+Figure 17: MSC - core dump
+</p>
+
 ### Core dump during modem shutdown
-![MSC - core dump during shutdown](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/core%20dump%20during%20shutdown.png)
+![MSC - core dump during shutdown](https://github.com/01org/cellular-resource-manager/blob/master/docs/img
+/core%20dump%20during%20shutdown.png)
+<p align="center">
+Figure 18: MSC - core dump during shutdown
+</p>
 
 ## IPC error
 ![MSC - IPC error](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/MSC%20-%20IPC%20error.png)
+<p align="center">
+Figure 19: MSC - IPC error
+</p>
+
 ## Force shutdown
 ![MSC - force shutdown](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/MSC%20-%20force%20shutdown.png)
+<p align="center">
+Figure 20: MSC - force shutdown
+</p>
+
 ## AP reset and FW upload failure
 ![MSC - AP reset with FW upload failure](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/MSC%20-%20AP%20reset%20with%20FW%20upload%20failure.png)
+<p align="center">
+Figure 21: MSC - AP reset with FW upload failure
+</p>
 
 ## PCIE – core dump retrieval
 ![MSC - Core dump retrieval over PCIE](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/MSC%20-%20Core%20dump%20retrieval%20over%20PCIE.png)
+<p align="center">
+Figure 22: MSC - Core dump retrieval over PCIE
+</p>
 
 ## Escalation recovery
 ![MSC - Escalation recovery](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/MSC%20-%20Escalation%20recovery.png)
+<p align="center">
+Figure 23: MSC - Escalation recovery
+</p>
 
 # Scalability
 CRM is a scalable application which runs in several platforms.
@@ -355,6 +434,9 @@ MVPIPE nodes are used to push modem customization commands (streamline)
 and to ping the modem.
 
 ![HAL Sofia](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/HAL%20SOFIA.png)
+<p align="center">
+Figure 24: HAL Sofia
+</p>
 
 # Glossary
 | Acronym           | Description                                            |
