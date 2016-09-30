@@ -1,3 +1,5 @@
+A slide set is also available here: [CRM presentation](https://github.com/01org/cellular-resource-manager/blob/master/docs/CRM%20presentation.odp)
+
 # Presentation
 
 ## Problem statement
