@@ -28,6 +28,8 @@ Modules responsibilities are described in next chapters. Figure 1
 represents all the modules of CRM and their high level API. It also
 indicates which component is designed with a FSM.
 
+![Figure 1: Design overview](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/architecture%20overview.png)
+
 # Modules description
 ## Client interface
 Client interface is a dynamic library used by all CRM clients to
@@ -38,6 +40,7 @@ An IPC is used to transmit the messages between CRM and the library. A
 shared marshaller is used to package the messages.
 
 No complex logic is present in this component.
+![Client library - design overview](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/Client%20library%20-%20design%20overview.png)
 
 ## Control
 Control is the decision maker of CRM. It handles all events received
@@ -78,6 +81,8 @@ modem. It also configures the MUX for platforms using such technology.
 For each IPC, a dedicated HAL design and implementation is used. All
 compliant with the same API. A specific FSM is then defined and used.
 
+![HAL - design overview](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/HAL%20-%20design%20overview.png)
+
 ## Firmware and customization elector
 Firmware and customization elector is responsible to select the right
 modem firmware and provide a list of customization files (TLV files) if
@@ -93,6 +98,9 @@ Figure 4 describes how the hashes are computed and used.
 Figure 5 describes the workflow between the control, the firmware
 elector plugin and the Android properties.
 
+![Firmware elector - Hash computation](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/Firmware%20elector%20-%20Hash%20computation.png)
+
+![Firmware elector - Workflow](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/Firmware%20elector%20-%20Workflow.png)
 
 ##  Modem firmware customization
 Miu-app is the tool to be used to upgrade the modem firmware or to apply
@@ -153,6 +161,8 @@ Control is the main module. It starts the other modules. It exposes
 callbacks used by the two other modules to notify events. Callbacks post
 messages. Control is notified of those events and read them.
 
+![Communication between modules](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/Communication%20between%20modules.png)
+
 ## Threading model
 A thread framework is used to communalize:
 - Thread creation, synchronization, destruction, clean up,
@@ -170,10 +180,14 @@ secure the timings and process control, especially the termination.
 Some threads are persistent and others are started on the fly when
 needed.
 
+![Threads and process](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/Threads%20and%20process.png)
+
 ###  Thread communication
 Figure 8 represents how an asynchronous function starts the thread to
 handle this long operation and how the result of this operation is
 transmit.
+
+![Communication between threads and process](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/Communication%20between%20threads%20and%20process.png)
 
 # Finite-state Machines description
 Several FSMs are used in CRM. Each of them controls a specific CRM
@@ -191,10 +205,18 @@ In this chapter, each FSM is described with two schematic:
   second one the new state when the transition is completed.
 
 ## Client abstraction
+
+![FSM - client abstraction](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/FSM%20-%20client%20abstraction.png)
+
 ## Control
+
+![FSM - Control](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/FSM%20-%20control.png)
+
 ##Hardware Abstraction Layer (HAL)
 ###  USB like
-
+![FSM - USB HAL](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/FSM%20-%20USB%20HAL.png)
+![FSM - SOFIA HAL](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/FSM%20-%20SOFIA%20HAL.png)
+![FSM - HAL PCIe](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/FSM%20-%20HAL%20PCIe.png)
 # MSCs
 This chapter describes the interaction between all CRM modules regarding
 several use cases. This list of UC is not exhaustive, but it covers the
@@ -211,24 +233,28 @@ HAL FSM is not described here because there is a specific FSM per IPC
 type.
 
 ## Boot with streamline configuration
-
+![MSC - Boot with streamline configuration](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/MSC%20-%20Boot%20with%20streamline%20configuration.png)
 ## AP reset
-
+![MSC - AP reset](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/MSC%20-%20AP%20reset.png)
 ## BP reset
-
+![MSC - BP reset](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/MSC%20-%20BP%20reset.png)
 ## Core dump
-
+![MSC - core dump](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/MSC%20-%20core%20dump.png)
 ### Core dump during modem shutdown
+![MSC - core dump during shutdown](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/core%20dump%20during%20shutdown.png)
 
 ## IPC error
-
+![MSC - IPC error](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/MSC%20-%20IPC%20error.png)
 ## Force shutdown
-
+![MSC - force shutdown](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/MSC%20-%20force%20shutdown.png)
 ## AP reset and FW upload failure
+![MSC - AP reset with FW upload failure](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/MSC%20-%20AP%20reset%20with%20FW%20upload%20failure.png)
 
 ## PCIE – core dump retrieval
+![MSC - Core dump retrieval over PCIE](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/MSC%20-%20Core%20dump%20retrieval%20over%20PCIE.png)
 
 ## Escalation recovery
+![MSC - Escalation recovery](https://github.com/01org/cellular-resource-manager/blob/master/docs/img/MSC%20-%20Escalation%20recovery.png)
 
 # Scalability
 CRM is a scalable application which runs in several platforms.
@@ -251,7 +277,6 @@ CRM source code is split in different folders:
 For each plugin, there is one folder per implementation and for each
 implementation, there is three folders (implementation, unit test and
 xml).
-
 
 # CRM interface
 ## Protocol description
